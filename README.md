@@ -1,0 +1,172 @@
+# PDF to Excel Conversion: Before and After Samples
+
+I turn tables in PDF files into clean, accurate Excel spreadsheets that you can sort, filter, total and import. That includes bank statements, invoices, reports and scanned documents.
+
+Below are 8 sample jobs. Each one shows the **original PDF** next to the **finished Excel file**, and you can download both to compare them yourself.
+
+> All names, companies, account numbers and figures in these samples are made up for demonstration. They are not real client data.
+
+---
+
+## What you get in every file
+
+- **The same data as your PDF:** no missing rows and no columns shifted out of place.
+- **Real numbers and dates, not text.** `1,234` becomes a number you can sum, `(5,000)` becomes −5,000, and `05 Oct 2026` becomes a real date.
+- **Checked totals:** running balances, subtotals and Qty × Rate are recalculated to confirm the figures match the PDF.
+- **Cells to check in yellow:** if any value is uncertain, for example a smudged digit in a scan, the cell is yellow and has a note saying why, so you know exactly what to look at.
+- **A ready-to-use layout:** bold, frozen headers, readable column widths, number formats, and one sheet per table.
+
+---
+
+## Samples
+
+| # | Sample | What made it hard |
+|---|---|---|
+| 1 | [Employee list](#1-employee-list) | Simple grid table, used as the baseline |
+| 2 | [Bank statement without borders](#2-bank-statement-without-borders) | No table lines; every row has a blank Debit or Credit |
+| 3 | [Multi-page sales report](#3-multi-page-sales-report) | 150 rows over 4 pages, with repeated headers and footers |
+| 4 | [Several tables on one page](#4-several-tables-on-one-page) | 3 tables with text between them |
+| 5 | [Invoices + item lookup](#5-invoices--item-lookup) | Header fields, multi-line cells, merged cells; adds a dropdown summary |
+| 6 | [Accounting-style numbers](#6-accounting-style-numbers) | Negatives in brackets, dashes for zero, percentages |
+| 7 | [Scanned employee list (OCR)](#7-scanned-employee-list-ocr) | Image only, no text to copy; tilted and grainy |
+| 8 | [Scanned bank statement (OCR)](#8-scanned-bank-statement-ocr) | Scanned and without borders |
+
+---
+
+### 1. Employee list
+A single table with grid lines, converted to Excel with the salaries stored as real numbers.
+
+<table><tr><th>Before (PDF)</th><th>After (Excel)</th></tr><tr>
+<td><img src="samples/01-employee-list/preview/before.png" width="400"></td>
+<td><img src="samples/01-employee-list/preview/after.png" width="400"></td>
+</tr></table>
+
+📄 [before.pdf](samples/01-employee-list/before.pdf) · 📊 [after.xlsx](samples/01-employee-list/after.xlsx)
+
+---
+
+### 2. Bank statement without borders
+The table has no lines, and each transaction is either a debit or a credit, so one column is always blank. Every value is placed by its position under the headings, so no amount lands in the wrong column.
+**Checked:** all 25 running balances add up (previous − debit + credit = balance).
+
+<table><tr><th>Before (PDF)</th><th>After (Excel)</th></tr><tr>
+<td><img src="samples/02-bank-statement-no-borders/preview/before.png" width="400"></td>
+<td><img src="samples/02-bank-statement-no-borders/preview/after.png" width="400"></td>
+</tr></table>
+
+📄 [before.pdf](samples/02-bank-statement-no-borders/before.pdf) · 📊 [after.xlsx](samples/02-bank-statement-no-borders/after.xlsx)
+
+---
+
+### 3. Multi-page sales report
+150 orders over 4 pages, merged into one continuous sheet. The repeated header rows and the "Confidential / Page N" footers are removed.
+**Checked:** 150 rows, order IDs in sequence with none missing, and Qty × Unit Price = Total on every row. The image shows the first 20 rows.
+
+<table><tr><th>Before (PDF, page 1)</th><th>After (Excel)</th></tr><tr>
+<td><img src="samples/03-multipage-sales-report/preview/before.png" width="400"></td>
+<td><img src="samples/03-multipage-sales-report/preview/after.png" width="400"></td>
+</tr></table>
+
+📄 [before.pdf](samples/03-multipage-sales-report/before.pdf) · 📊 [after.xlsx](samples/03-multipage-sales-report/after.xlsx)
+
+---
+
+### 4. Several tables on one page
+Each table goes on its own sheet, named after its caption. The report title, the units ("INR lakhs") and the notes are kept on an info sheet.
+**Checked:** each revenue row adds up to its Total column, and each column adds up to the Total row.
+
+<table><tr><th>Before (PDF)</th><th>After (Excel, 3 sheets)</th></tr><tr>
+<td><img src="samples/04-multiple-tables-one-page/preview/before.png" width="400"></td>
+<td>
+<img src="samples/04-multiple-tables-one-page/preview/after-1-revenue.png" width="380"><br><br>
+<img src="samples/04-multiple-tables-one-page/preview/after-2-expenses.png" width="320"><br><br>
+<img src="samples/04-multiple-tables-one-page/preview/after-3-headcount.png" width="300">
+</td></tr></table>
+
+📄 [before.pdf](samples/04-multiple-tables-one-page/before.pdf) · 📊 [after.xlsx](samples/04-multiple-tables-one-page/after.xlsx)
+
+---
+
+### 5. Invoices + item lookup
+3 tax invoices become:
+- an **Invoices** sheet with one row per invoice;
+- a **Line Items** sheet;
+- an **Item Lookup** sheet: pick an item from a dropdown to see its total quantity and amount, and the split by invoice.
+
+This handles text-style header fields ("Invoice No: …"), descriptions that wrap onto 2 lines, a merged cell, and a bold total that spills over a cell edge.
+**Checked:** Qty × Rate = Amount, the items add up to the Subtotal, GST is exactly 18%, and Subtotal + GST = Grand Total.
+
+<table><tr><th>Before (PDF, 1 of 3 invoices)</th><th>After: Item Lookup (dropdown)</th></tr><tr>
+<td><img src="samples/05-invoices-with-item-lookup/preview/before.png" width="420"></td>
+<td><img src="samples/05-invoices-with-item-lookup/preview/after-1-item-lookup.png" width="400"></td>
+</tr></table>
+
+<table><tr><th>After: Invoices sheet</th></tr><tr>
+<td><img src="samples/05-invoices-with-item-lookup/preview/after-2-invoices.png" width="820"></td>
+</tr><tr><th>After: Line Items sheet</th></tr><tr>
+<td><img src="samples/05-invoices-with-item-lookup/preview/after-3-line-items.png" width="700"></td>
+</tr></table>
+
+📄 [before.pdf](samples/05-invoices-with-item-lookup/before.pdf) · 📊 [after.xlsx](samples/05-invoices-with-item-lookup/after.xlsx)
+
+---
+
+### 6. Accounting-style numbers
+In the PDF the numbers are text: `(23,064)`, `-` and `-4.6%`. In Excel they are real numbers that still look the same: brackets in red for negatives, a dash for zero, and percentages. A live Annual Total column has been added.
+**Checked:** all 84 monthly values and 7 YoY % values convert back to exactly the text printed in the PDF.
+
+<table><tr><th>Before (PDF)</th></tr><tr>
+<td><img src="samples/06-accounting-numbers/preview/before.png" width="820"></td>
+</tr><tr><th>After (Excel)</th></tr><tr>
+<td><img src="samples/06-accounting-numbers/preview/after.png" width="820"></td>
+</tr></table>
+
+📄 [before.pdf](samples/06-accounting-numbers/before.pdf) · 📊 [after.xlsx](samples/06-accounting-numbers/after.xlsx)
+
+---
+
+### 7. Scanned employee list (OCR)
+The PDF is a scanned image, slightly tilted and grainy, with no text to copy. The page is straightened and cleaned, the table grid is detected, and each cell is read with OCR (text recognition).
+**Yellow cells:** OCR is never 100% certain, so values it was unsure of, or that were corrected automatically, are yellow, with a note, and listed on a **Check These** sheet.
+
+<table><tr><th>Before (scanned PDF)</th><th>After (Excel)</th></tr><tr>
+<td><img src="samples/07-scanned-employee-list-ocr/preview/before.png" width="400"></td>
+<td><img src="samples/07-scanned-employee-list-ocr/preview/after.png" width="400"><br><br>
+<b>Check These</b> sheet:<br>
+<img src="samples/07-scanned-employee-list-ocr/preview/after-check-these.png" width="400"></td>
+</tr></table>
+
+📄 [before.pdf](samples/07-scanned-employee-list-ocr/before.pdf) · 📊 [after.xlsx](samples/07-scanned-employee-list-ocr/after.xlsx)
+
+---
+
+### 8. Scanned bank statement (OCR)
+A scanned statement without borders. After OCR, the running balance proves the amounts: if a single digit were misread, the balances would stop adding up and the row would be flagged.
+**Checked:** all 25 running balances add up. A few dates and reference numbers are yellow for a quick visual check.
+
+<table><tr><th>Before (scanned PDF)</th><th>After (Excel)</th></tr><tr>
+<td><img src="samples/08-scanned-bank-statement-ocr/preview/before.png" width="400"></td>
+<td><img src="samples/08-scanned-bank-statement-ocr/preview/after.png" width="400"><br><br>
+<b>Check These</b> sheet:<br>
+<img src="samples/08-scanned-bank-statement-ocr/preview/after-check-these.png" width="320"></td>
+</tr></table>
+
+📄 [before.pdf](samples/08-scanned-bank-statement-ocr/before.pdf) · 📊 [after.xlsx](samples/08-scanned-bank-statement-ocr/after.xlsx)
+
+---
+
+## How the work is done
+These files were made with Python:
+- `pdfplumber` reads tables from PDFs that contain text;
+- Tesseract OCR and OpenCV read scanned documents;
+- `openpyxl` builds the Excel files.
+
+The scripts are in [`scripts/`](scripts/). Each file goes through the same steps:
+1. Inspect the PDF.
+2. Extract the data.
+3. Convert text to real numbers and dates.
+4. Check the totals.
+5. Mark anything uncertain in yellow.
+6. Format the sheets.
+
+Every Excel file is opened and checked against the PDF before delivery.
