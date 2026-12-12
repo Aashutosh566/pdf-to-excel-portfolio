@@ -6,7 +6,7 @@ I also build and clean lead lists: one row per business, one format throughout, 
 
 Below are 10 sample jobs. Samples 1–9 show the **original file** next to the **finished Excel file**, and you can download both to compare them yourself. Sample 10 is a list I built from scratch.
 
-> All names, companies, account numbers and figures in samples 1–9 are made up for demonstration. They are not real client data. Sample 10 lists real businesses from public web pages, with emails and phone numbers partly hidden.
+> All names, companies, account numbers and figures in samples 1–9 are made up for demonstration. They are not real client data. Sample 10 lists real businesses from public web pages. Emails and phone numbers are hidden in both lead lists.
 
 ---
 
@@ -162,6 +162,7 @@ A scanned statement without borders. After OCR, the running balance proves the a
 ### 9. Lead list cleaning
 A messy list of 100 rows becomes 86 clean businesses. Phones, emails, websites, cities and categories are put into one format, and 14 duplicate rows are merged, so no email or website is lost.
 **Checked:** compared with the answer key, 601 of 602 cells match. The other one is a phone number that can be read as a mobile or a landline, so it is yellow. The **Merged** sheet shows which rows were joined.
+**Hidden here:** the start of each email and the last 5 digits of each phone were hidden after cleaning.
 
 <table><tr><th>Before (first 15 rows)</th></tr><tr>
 <td><img src="samples/09-lead-list-cleaning/preview/before.png" width="820"></td>
@@ -178,7 +179,7 @@ A messy list of 100 rows becomes 86 clean businesses. Phones, emails, websites, 
 ### 10. Lead list: gyms in Dwarka, Delhi
 20 real gyms with website, email, phone, address, source and a Google Maps link. 14 come from the gym's own website and 6 from a local directory. Collected in December 2026.
 **Yellow cells:** phone numbers found only in the directory, and two gyms listed at the same address. Emails that could not be found are left blank, never guessed.
-**Hidden here:** emails and phone numbers are partly hidden in this public copy.
+**Hidden here:** emails and phone numbers are hidden in this public copy.
 
 <table><tr><th>Leads</th></tr><tr>
 <td><img src="samples/10-lead-list-gyms-dwarka/preview/leads.png" width="820"></td>
