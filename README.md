@@ -1,14 +1,16 @@
-# PDF to Excel Conversion: Before and After Samples
+# PDF to Excel and Lead Lists: Before and After Samples
 
 I turn tables in PDF files into clean, accurate Excel spreadsheets that you can sort, filter, total and import. That includes bank statements, invoices, reports and scanned documents.
 
-Below are 8 sample jobs. Each one shows the **original PDF** next to the **finished Excel file**, and you can download both to compare them yourself.
+I also build and clean lead lists: one row per business, one format throughout, no duplicates, and a source link for every row.
 
-> All names, companies, account numbers and figures in these samples are made up for demonstration. They are not real client data.
+Below are 10 sample jobs. Samples 1–9 show the **original file** next to the **finished Excel file**, and you can download both to compare them yourself. Sample 10 is a list I built from scratch.
+
+> All names, companies, account numbers and figures in samples 1–9 are made up for demonstration. They are not real client data. Sample 10 lists real businesses from public web pages, with emails and phone numbers partly hidden.
 
 ---
 
-## What you get in every file
+## What you get in every PDF conversion
 
 - **The same data as your PDF:** no missing rows and no columns shifted out of place.
 - **Real numbers and dates, not text.** `1,234` becomes a number you can sum, `(5,000)` becomes −5,000, and `05 Oct 2026` becomes a real date.
@@ -30,6 +32,8 @@ Below are 8 sample jobs. Each one shows the **original PDF** next to the **finis
 | 6 | [Accounting-style numbers](#6-accounting-style-numbers) | Negatives in brackets, dashes for zero, percentages |
 | 7 | [Scanned employee list (OCR)](#7-scanned-employee-list-ocr) | Image only, no text to copy; tilted and grainy |
 | 8 | [Scanned bank statement (OCR)](#8-scanned-bank-statement-ocr) | Scanned and without borders |
+| 9 | [Lead list cleaning](#9-lead-list-cleaning) | 100 messy rows with mixed formats and hidden duplicates |
+| 10 | [Lead list: gyms in Dwarka, Delhi](#10-lead-list-gyms-in-dwarka-delhi) | Built from scratch, with chain branches kept separate |
 
 ---
 
@@ -155,13 +159,44 @@ A scanned statement without borders. After OCR, the running balance proves the a
 
 ---
 
+### 9. Lead list cleaning
+A messy list of 100 rows becomes 86 clean businesses. Phones, emails, websites, cities and categories are put into one format, and 14 duplicate rows are merged, so no email or website is lost.
+**Checked:** compared with the answer key, 601 of 602 cells match. The other one is a phone number that can be read as a mobile or a landline, so it is yellow. The **Merged** sheet shows which rows were joined.
+
+<table><tr><th>Before (first 15 rows)</th></tr><tr>
+<td><img src="samples/09-lead-list-cleaning/preview/before.png" width="820"></td>
+</tr><tr><th>After (first 15 rows)</th></tr><tr>
+<td><img src="samples/09-lead-list-cleaning/preview/after.png" width="820"></td>
+</tr><tr><th>Merged sheet</th></tr><tr>
+<td><img src="samples/09-lead-list-cleaning/preview/after-merged.png" width="820"></td>
+</tr></table>
+
+📊 [before.xlsx](samples/09-lead-list-cleaning/before.xlsx) · 📊 [after.xlsx](samples/09-lead-list-cleaning/after.xlsx)
+
+---
+
+### 10. Lead list: gyms in Dwarka, Delhi
+20 real gyms with website, email, phone, address, source and a Google Maps link. 14 come from the gym's own website and 6 from a local directory. Collected in December 2026.
+**Yellow cells:** phone numbers found only in the directory, and two gyms listed at the same address. Emails that could not be found are left blank, never guessed.
+**Hidden here:** emails and phone numbers are partly hidden in this public copy.
+
+<table><tr><th>Leads</th></tr><tr>
+<td><img src="samples/10-lead-list-gyms-dwarka/preview/leads.png" width="820"></td>
+</tr><tr><th>Check These sheet</th></tr><tr>
+<td><img src="samples/10-lead-list-gyms-dwarka/preview/check-these.png" width="820"></td>
+</tr></table>
+
+📊 [leads.xlsx](samples/10-lead-list-gyms-dwarka/leads.xlsx)
+
+---
+
 ## How the work is done
-These files were made with Python:
+The PDF files were converted with Python:
 - `pdfplumber` reads tables from PDFs that contain text;
 - Tesseract OCR and OpenCV read scanned documents;
 - `openpyxl` builds the Excel files.
 
-The scripts are in [`scripts/`](scripts/). Each file goes through the same steps:
+The scripts are in [`scripts/`](scripts/). Each PDF goes through the same steps:
 1. Inspect the PDF.
 2. Extract the data.
 3. Convert text to real numbers and dates.
@@ -170,3 +205,5 @@ The scripts are in [`scripts/`](scripts/). Each file goes through the same steps
 6. Format the sheets.
 
 Every Excel file is opened and checked against the PDF before delivery.
+
+Messy lead lists are cleaned with [`clean_leads.py`](scripts/clean_leads.py). It merges a duplicate only when the phone, website or email matches in the same city, keeps branches of a chain separate, and marks anything doubtful in yellow.
